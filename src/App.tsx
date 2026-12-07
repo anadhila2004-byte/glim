@@ -74,12 +74,7 @@ function drawFlyer(
     context.closePath()
     context.clip()
 
-    const scale =
-      Math.max(
-        PHOTO_FRAME.width / photo.naturalWidth,
-        PHOTO_FRAME.height / photo.naturalHeight,
-      ) *
-      (zoom / 100)
+    const scale = getPhotoScale(photo, zoom)
     const imageWidth = photo.naturalWidth * scale
     const imageHeight = photo.naturalHeight * scale
     const overflowX = imageWidth - PHOTO_FRAME.width
@@ -147,6 +142,16 @@ function loadImage(source: string) {
     image.onerror = () => reject(new Error('The image could not be loaded.'))
     image.src = source
   })
+}
+
+function getPhotoScale(photo: HTMLImageElement, zoom: number) {
+  return (
+    Math.max(
+      PHOTO_FRAME.width / photo.naturalWidth,
+      PHOTO_FRAME.height / photo.naturalHeight,
+    ) *
+    (zoom / 100)
+  )
 }
 
 function App() {
@@ -274,6 +279,8 @@ function App() {
   }
 
   const canDownload = Boolean(template && photo && name.trim() && location.trim())
+  const photoMayLookSoft =
+    photo !== null && getPhotoScale(photo, zoom) * RENDER_SCALE > 1.05
 
   return (
     <div className="app-shell min-h-screen">
@@ -319,11 +326,18 @@ function App() {
             }}
           />
           {photoUrl ? (
-            <div className="photo-selected">
-              <img src={photoUrl} alt="Selected portrait" />
-              <div className="photo-selected-copy"><strong>Photo added</strong><span>Drag your photo on the flyer to reposition it.</span></div>
-              <button className="text-button" type="button" onClick={() => fileInputRef.current?.click()}>Change</button>
-            </div>
+            <>
+              <div className="photo-selected">
+                <img src={photoUrl} alt="Selected portrait" />
+                <div className="photo-selected-copy"><strong>Photo added</strong><span>Drag your photo on the flyer to reposition it.</span></div>
+                <button className="text-button" type="button" onClick={() => fileInputRef.current?.click()}>Change</button>
+              </div>
+              {photoMayLookSoft && (
+                <p className="photo-quality-warning" role="status" aria-live="polite">
+                  This photo may look soft at the current zoom. You can still use it, or try a higher-resolution photo or lower zoom.
+                </p>
+              )}
+            </>
           ) : (
             <button
               className={`upload-card${isDraggingFile ? ' is-dragging' : ''}`}

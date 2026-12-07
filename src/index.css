@@ -60,6 +60,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .photo-selected-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; }
 .photo-selected-copy strong { color: #43344d; font-size: 11px; }
 .photo-selected-copy span { color: #968e9d; font-size: 9px; line-height: 1.4; }
+.photo-quality-warning { margin: 8px 2px 0; color: #8a5b16; font-size: 10px; line-height: 1.5; }
 .text-button { padding: 6px 8px; border: 0; background: transparent; color: #7731bc; font-size: 10px; font-weight: 700; cursor: pointer; }
 .details-heading { margin-top: 27px; margin-bottom: 15px; }
 .field-label { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; color: #64596e; font-size: 11px; font-weight: 650; }
