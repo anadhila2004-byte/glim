@@ -96,7 +96,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .preview-dimensions { padding: 5px 8px; border-radius: 6px; color: #9991a1; background: #f8f6f9; font-size: 9px; font-weight: 600; letter-spacing: 0; }
 .preview-canvas-wrap { min-height: 548px; padding: 17px 0 14px; display: grid; place-items: center; }
 .flyer-shadow { position: relative; width: fit-content; max-width: 100%; line-height: 0; border-radius: 9px; box-shadow: 0 15px 32px #24183326; overflow: hidden; }
-.flyer-canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 68vh; aspect-ratio: 492 / 605; touch-action: none; }
+.flyer-canvas { display: block; width: 492px; height: auto; max-width: 100%; max-height: 68vh; aspect-ratio: 492 / 605; touch-action: none; }
 .flyer-canvas.is-draggable { cursor: grab; }
 .flyer-canvas.is-draggable:active { cursor: grabbing; }
 .preview-hint { position: absolute; top: 29.5%; left: 77%; width: 24%; padding: 9px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #e7dafa; background: #4a176bd6; border: 1px solid #ffffff48; border-radius: 8px; box-shadow: 0 4px 12px #10051d42; font-size: 8px; line-height: 1.4; text-align: center; transform: translate(-50%, -50%); pointer-events: none; }

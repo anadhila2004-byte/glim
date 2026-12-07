@@ -18,6 +18,7 @@ import {
 
 const FLYER_WIDTH = 492
 const FLYER_HEIGHT = 605
+const RENDER_SCALE = 2
 const TEMPLATE_CROP = { x: 0, y: 5, width: 477, height: 596 }
 const PHOTO_FRAME = { x: 284, y: 62, width: 166, height: 232 }
 const PHOTO_FILE_TYPES = ['image/jpeg', 'image/png']
@@ -41,12 +42,15 @@ function drawFlyer(
     throw new Error('Your browser could not create a flyer preview.')
   }
 
-  canvas.width = FLYER_WIDTH
-  canvas.height = FLYER_HEIGHT
+  canvas.width = FLYER_WIDTH * RENDER_SCALE
+  canvas.height = FLYER_HEIGHT * RENDER_SCALE
+  context.scale(RENDER_SCALE, RENDER_SCALE)
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'high'
   context.clearRect(0, 0, FLYER_WIDTH, FLYER_HEIGHT)
   context.drawImage(template, 0, 0, FLYER_WIDTH, FLYER_HEIGHT)
   context.save()
-  context.setTransform(
+  context.transform(
     FLYER_WIDTH / TEMPLATE_CROP.width,
     0,
     0,
@@ -399,7 +403,7 @@ function App() {
         <section className="preview-panel" aria-label="Live flyer preview">
           <div className="preview-topline">
             <div><span className="live-dot" /> LIVE PREVIEW</div>
-            <span className="preview-dimensions">492 × 605 px</span>
+            <span className="preview-dimensions">984 × 1210 px</span>
           </div>
           <div className="preview-canvas-wrap">
             <div className="flyer-shadow">
